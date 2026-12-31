@@ -1,0 +1,97 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>PileWorks · Pile calculator</title>
+<style>
+[hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;background:#f2f5f7;color:#162c40;font:16px Arial,sans-serif}header,nav,.row,.legend{display:flex;align-items:center;justify-content:space-between;gap:12px}header{background:#10273a;color:white;padding:16px max(4%,calc(50% - 650px));font-size:23px;letter-spacing:-.7px}strong{display:flex;align-items:center;gap:10px}button,select,input{font:inherit;color:inherit;border:1px solid #d4dde3;border-radius:7px;background:white;padding:10px;max-width:100%;min-width:0}button,select,summary{cursor:pointer}button,select{font-size:14px;font-weight:600}button:hover,select:hover{border-color:#07867d}button:focus-visible,input:focus,select:focus{outline:2px solid #1cb7ab}header button{background:#234054;border-color:#40576a}main{max-width:1340px;padding:0 20px;margin:auto}nav{margin:27px 0 20px;flex-wrap:wrap}h1{font-size:30px;margin:0;letter-spacing:-1px}h2{font-size:18px;margin:0;letter-spacing:-.35px}section,article,details{border:1px solid #dce3e7;background:white;border-radius:13px;overflow:hidden}section,details{padding:20px}aside{display:grid;gap:14px;align-content:start}.layout{display:grid;grid-template-columns: minmax(315px,1.04fr) minmax(390px,1.42fr) minmax(280px,.92fr);gap:16px;align-items:start}.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px 12px;margin-top:17px}label{display:block;font-size:14px;color:#415566;min-width:0}label div{position:relative;margin-top:7px}input{width:100%;padding-right:37px;font:16px monospace;color:#10273a;appearance:textfield}input::-webkit-inner-spin-button{appearance:none}em{position:absolute;right:10px;top:12px;font:14px Arial;color:#617586}small,p{font-size:14px;line-height:1.5;color:#576b7a}p{margin:12px 0 0}.tabs{display:flex;background:#edf1f4;padding:3px;border-radius:8px}.tabs button{background:none;border:none;padding:7px 12px;color:#617383}.tabs .on{background:white;box-shadow:0 1px 4px #173a4925;color:#0c726a}.full{grid-column:1/-1}.full select{width:100%;margin-top:7px}.head{padding:18px;display:flex;align-items:center;justify-content:space-between}.head span{font:13px monospace;color:#586e7a}.drawing{background:#102a40;color:#fff}.drawing svg{display:block;width:100%}.legend{justify-content:center;flex-wrap:wrap;font-size:14px;padding:16px 4px}.legend b{display:inline-block;width:11px;height:11px;margin-right:5px;border-radius:2px}.metric{padding:17px 0;border-bottom:1px solid #e2e9ee}.metric:last-child{border:none;padding-bottom:0}.metric b{display:block;font-size:29px;letter-spacing:-1px;margin:5px 0;font-variant-numeric:tabular-nums}.metric i{font:17px Arial;color:#627482}.note{padding:10px;background:#e2f6f0;color:#106b56;border-radius:6px;margin-top:8px;font-size:14px;line-height:1.45}.bad{background:#fff0e4;color:#a23c10}.row{font-size:14px;margin-top:14px}.row b{font: bold 15px monospace;white-space:nowrap}summary{font-weight:bold}details{margin-top:16px}footer{padding:18px 0 35px}#error{margin-bottom:16px}#code{width:125px;padding:9px;font-size:14px}.actions{display:flex;gap:8px;flex-wrap:wrap}.accent{background:#08796e;color:white;border-color:transparent}#results h2{margin-bottom:3px}
+@media(max-width:1060px){.layout{grid-template-columns:1fr 1.26fr}#results{grid-column:1/-1;grid-template-columns:1fr 1fr}}@media(max-width:730px){.layout,#results{display:flex;flex-direction:column}.layout>*{width:100%}main{padding:0 12px}header{font-size:20px}section{padding:16px}nav{margin:18px 0}h1{font-size:26px}#results{gap:12px}.head{padding:14px}}
+@media print{header button,nav button,details{display:none}.layout{display:grid;grid-template-columns:30% 38% 30%;gap:1%}#results{grid-column:auto;display:block}section{padding:9px}main{padding:0}body{zoom:.76;print-color-adjust:exact}input{padding:5px;font-size:13px}em{top:6px}.fields{gap:10px}.metric b{font-size:21px}}
+#geo label:has(#len),#geo label:has(#s),#ltotal{grid-column:1/-1} #geo input{font-size:15px}header{flex-wrap:wrap}header a{font:600 14px Arial;color:white;letter-spacing:0;padding:10px 0}#socketcalc{margin-top:12px;font-size:14px;line-height:1.6;background:#eef5f7;border-radius:6px;padding:10px} @media print{header a{display:none}}@media(min-width:960px),print{.layout{display:grid;grid-template-columns:minmax(300px,1.08fr) minmax(270px,.94fr) minmax(320px,1.35fr);gap:14px}#results{display:grid;grid-column:auto;grid-template-columns:1fr}article{position:sticky;top:10px}}
+@media(min-width:731px) and (max-width:959px){.layout{grid-template-columns:1fr 1fr}#results{grid-column:auto;grid-template-columns:1fr}article{grid-column:1/-1;width:100%;max-width:510px;justify-self:center}}
+@media print{article{position:static}.layout{grid-template-columns:33% 29% 35%}}
+</style>
+<header><strong><svg width="30" height="32" viewBox="0 0 32 32"><path fill="#50d7bc" d="M2 2h28v5H2zM5 10h5v16l-2.5 5L5 26zM14 10h5v16l-2.5 5L14 26zM22 10h5l5 15-1 6-4-4z"/></svg>PileWorks</strong><div class=actions><small style="color:white">Offline edition</small><button onclick="print()">Print / Save PDF</button></div></header>
+<main><nav><h1>Pile calculator</h1><div class=actions><input id=code aria-label="Pile ID" value="DEMO-01" maxlength=24><button onclick="location.reload()">Reset demo</button><button class=accent id=exporter>Export CSV</button></div></nav>
+<div id=error role=alert hidden class="note bad"></div>
+<div class=layout><aside id=entry>
+<section><div class=head style="padding:0"><h2>Geometry</h2><div class=tabs><button id=vertical>Vertical</button><button id=batter class=on>Batter</button></div></div>
+<div class=fields><label class=full>Solve for<select id=solve><option value=toe>Bottom elevation of pile</option><option value=top>Top elevation of pile</option><option value=len>Steel pile length</option></select></label><label class=full>Measurement method<select id=method><option value="separate">Pile + separate rock socket</option><option value="total" selected>Pile + total depth (pile + socket)</option></select></label></div><div class=fields id=geo></div><div id=socketcalc></div><p>Fictional demonstration values. Measure along the axis from the uncut pile top. The pile bottom is the steel toe. The rock socket starts at the steel toe in this model.</p></section>
+<section><h2>Reinforcement</h2><div class=fields id=bars></div><p>Clearance is measured from the drilled base along the axis.</p></section>
+<section><h2>Concrete</h2><div class=fields id=fill></div><p>Use the casing’s inside diameter and the drilled socket diameter. Example diameters are illustrative.</p></section>
+</aside>
+<aside id=results aria-live=polite></aside>
+<article><div class=head><h2>Longitudinal section</h2><span>SCHEMATIC</span></div><div class=drawing id=plot></div><div class=legend><span><b style="background:#879daf"></b>Steel</span><span><b style="background:#f99b4b"></b>Rebar</span><span><b style="background:#2ab6aa"></b>Concrete</span></div></article></div>
+<details><summary>Calculation sheet & assumptions</summary><div id=math></div><p>Assumes a straight circular pile and coaxial socket. Elevations refer to axis intersections. Pour top defaults to cut-off and may be edited separately. Gross volumes exclude deductions for reinforcement, losses, overbreak and uneven bases. Rebar length is straight cage extent only, excluding hooks, laps, anchorage and fabrication allowances. Drawing exaggerates width and separates nearby callouts.</p></details>
+<footer><small>Preliminary quantity check only. Verify survey points, bore logs, dimensions, tolerances and reinforcement detailing against approved drawings before field use.</small></footer></main>
+<script>function calculate(v,mode){
+let {top,toe,len,a,s,cut,rt,g,stock,d,sd,p,w}=v;
+let c=Math.cos(a*Math.PI/180);
+if(a<0||a>=90)throw 'Use an angle from vertical between 0° and less than 90°.';
+if(mode==='toe')toe=top-len*c;
+if(mode==='top')top=toe+len*c;
+if(mode==='len')len=(top-toe)/c;
+if(!(len>0&&s>=0&&g>=0&&stock>0&&d>0&&(s===0||sd>0)&&w>=0))throw 'Check lengths and diameters. Use zero for no socket. Clearance and allowance cannot be negative.';
+if(cut>top||cut<toe)throw 'Cut-off must lie between the steel top and toe.';
+let base=toe-s*c,rb=base+g*c,rebar=(rt-rb)/c,pour=(p-base)/c;
+if(rebar<=0||g>=len+s)throw 'Rebar top must be above its bottom. Check the clearance.';
+if(pour<=0||p>top)throw 'Pour top must be above the drilled base and at or below the steel top.';
+let socket=Math.min(s,pour),caseLen=Math.max(0,pour-s),vc=caseLen*Math.PI*(d/2000)**2,vs=socket*Math.PI*(sd/2000)**2,vol=vc+vs;
+let out={top,toe,len,base,rb,rebar,margin:stock-rebar,pour,vc,vs,vol,total:vol*(1+w/100),trim:(top-cut)/c,offset:len*Math.sin(a*Math.PI/180),c,caseLen,socket};
+if(!Object.values(out).every(Number.isFinite))throw 'Check numeric range.';
+return out}
+</script><script>const $=id=>document.getElementById(id),f=x=>x.toFixed(3),fields={},rows=items=>items.map(([k,x,u='m'])=>'<div class=row><span>'+k+'</span><b>'+f(x)+' '+u+'</b></div>').join('');
+let data,vert=false,last=15,follow=true;
+function group(id,defs){for(let [k,name,val,u='m'] of defs){fields[k]=[name,u];$(id).insertAdjacentHTML('beforeend','<label id="l'+k+'">'+name+'<div><input type=number step=any id="'+k+'" value="'+val+'"><em>'+u+'</em></div></label>')}}
+group('geo',[['top','Pile top EL',12.000],['toe','Pile bottom EL',-5.386665],['len','Measured pile length (steel only)',18],['a','From vertical',15,'°'],['s','Rock socket length below pile',3],['total','Total drilled length (pile + socket)',21],['cut','Cut-off EL',9]]);
+group('bars',[['rt','Rebar top EL',9.15],['g','Base clearance',0.25],['stock','Available length',20]]);
+group('fill',[['d','Casing ID',600,'mm'],['sd','Socket diameter',450,'mm'],['p','Pour top EL',9],['w','Extra allowance',0,'%']]);
+$('fill').insertAdjacentHTML('beforeend','<label class=full><input type=checkbox style="width:auto;vertical-align:middle" checked id=link> Match pour top to cut-off</label>');
+function change(b){if(!vert)last=+$('a').value||15;vert=b;$('a').value=b?0:last;$('vertical').className=b?'on':'';$('batter').className=b?'':'on';update()}
+$('vertical').onclick=()=>change(true);$('batter').onclick=()=>change(false);
+$('entry').oninput=update;
+function update(){
+let mode=$('solve').value,v={},combined=$('method').value==='total';
+$('ltotal').hidden=!combined;$('ls').hidden=combined;
+follow=$('link').checked;if(follow)$('p').value=$('cut').value;
+$('p').disabled=follow;$('a').disabled=vert;$('sd').disabled=+$('s').value===0;
+$('exporter').disabled=true;data=null;
+try{
+for(let k in fields){if(k!=='total'&&k!=='s')$('l'+k).hidden=k===mode;if(k===(combined?'s':'total'))continue;v[k]=$(k).valueAsNumber;if(k==='sd'&&!Number.isFinite(v[k]))v[k]=0;if(k!==mode&&!Number.isFinite(v[k]))throw 'Enter a number for '+fields[k][0]+'.'}
+if(combined){
+let steel=mode==='len'?(v.top-v.toe)/Math.cos(v.a*Math.PI/180):v.len;
+v.s=+(v.total-steel).toFixed(9);
+if(v.s<0)throw 'Total drilled length must include the entire steel pile. Check both measurements.';
+$('s').value=v.s;
+}
+$('sd').disabled=v.s===0;
+let r=calculate(v,mode);v.total=+(r.len+v.s).toFixed(9);if(!combined)$('total').value=v.total;$(mode).value=+r[mode].toFixed(9);v[mode]=r[mode];data={v,r};
+let {top,toe,base,rb,len,margin,vol,c}=r;
+
+$('socketcalc').innerHTML=combined?'<b>Calculated rock socket length</b><br>Total drilled length − steel length<br>'+f(v.total)+' − '+f(len)+' = <b>'+f(v.s)+' m</b>':'<b>Calculated total drilled length</b><br>Steel length + socket length<br>'+f(len)+' + '+f(v.s)+' = <b>'+f(v.total)+' m</b>';
+let metric=(label,x,u='m',note='')=>'<div class=metric><small>'+label+'</small><b>'+f(x)+' <i>'+u+'</i></b>'+note+'</div>';
+let msg=Math.abs(margin)<1e-8?'Exact geometric fit':(margin<0?'Short by ':'Surplus of ')+(Math.abs(margin)<.001?'under 0.001':f(Math.abs(margin)))+' m';
+$('results').innerHTML='<section><h2>Quantities</h2>'+metric('Required rebar length',r.rebar,'m','<div class="note '+(margin< -1e-8?'bad':'')+'">'+msg+' against '+v.stock+' m</div>')+metric('Concrete pour length',r.pour)+metric('Theoretical concrete',vol,'m³',rows([['Inside casing',r.vc,'m³'],['In socket',r.vs,'m³']]))+(v.w?metric('With '+v.w+'% allowance',r.total,'m³'):'')+'</section><section><h2>Elevations</h2>'+rows([['Pile top',top],['Cut-off',v.cut],['Pile bottom',toe],['Rock socket bottom',base],['Rebar bottom',rb],['Pour top',v.p]])+'</section><section><h2>Geometry</h2>'+rows([['Steel length',len],['Rock socket',v.s],['Cut-off removal',r.trim],['Total drilled',len+v.s],['Toe offset',r.offset]])+'</section>';
+$('math').innerHTML=['Rock socket below pile = total drilled length − steel length = '+f(v.total)+' − '+f(len)+' = '+f(v.s)+' m','cos θ = '+c.toFixed(7)+' (angle from vertical)','Steel toe = top − steel length × cos θ = '+f(top)+' − '+f(len)+' × '+c.toFixed(7)+' = '+f(toe)+' m','Steel top = toe + steel length × cos θ. Steel length = (top − toe) / cos θ.','Rock socket bottom = toe − socket length × cos θ = '+f(base)+' m','Rebar bottom = base + clearance × cos θ = '+f(rb)+' m','Rebar length = (rebar top − rebar bottom) / cos θ = '+f(r.rebar)+' m','Pour length = (pour top − base) / cos θ = '+f(r.pour)+' m','Volume = π/4 × (casing ID² × filled casing length + socket diameter² × filled socket length) = π/4 × ('+v.d/1000+'² × '+f(r.caseLen)+' + '+v.sd/1000+'² × '+f(r.socket)+') = '+f(vol)+' m³','With allowance = volume × (1 + '+v.w+'/100) = '+f(r.total)+' m³'].map(t=>'<p>'+t+'</p>').join('');
+$('error').hidden=true;draw(v,r);$('exporter').disabled=false
+}catch(e){$('socketcalc').innerHTML='';$('error').hidden=false;$('error').textContent=String(e);$('plot').innerHTML='<div style="padding:40px">Section paused until inputs are valid.</div>';$('math').textContent='Check inputs.';$('results').innerHTML=''}
+}
+function draw(v,r){
+let {top,toe,len,base,c,rb}=r,L=len+v.s,angle=v.a*Math.PI/180,dx=Math.sin(angle),scale=Math.min(586/(L*c),222/(L*dx||.001)),h=L*c*scale,x=248-L*dx*scale/2,y=95+(586-h)/2,t=len*scale,end=L*scale,z=el=>(top-el)/c*scale,lo=z(rb),hi=z(v.rt),pool=z(v.p),sw=Math.max(9,Math.min(39,27*v.sd/v.d));
+let line=(x1,y1,x2,y2,color='#829fb6',dash='',width=1)=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+color+'" stroke-width="'+width+'" stroke-dasharray="'+dash+'"/>',
+txt=(x,y,s,color='#e7f4ff',align='start',size=15)=>'<text x="'+x+'" y="'+y+'" text-anchor="'+align+'" font-size="'+size+'" fill="'+color+'">'+s+'</text>',
+rect=(x,y,w,h,col)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+Math.max(0,h)+'" fill="'+col+'"/>';
+let a='<svg viewBox="0 0 500 780" role="img" aria-label="Pile and socket section with elevations in metres" font-family="Arial"><defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" stroke="#254157" fill="none"/></pattern><pattern id="rock" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V9" stroke="#68849a" stroke-width="2"/></pattern><pattern id="mix" width="16" height="20" patternUnits="userSpaceOnUse"><rect width="16" height="20" fill="#166660"/><path d="M4 5l3 3m5 6l-2 2" stroke="#52ab9d" stroke-width="2"/></pattern></defs>'+rect(0,0,500,780,'url(#grid)')+txt(18,30,'EL · m','#a9c6d8')+txt(482,30,v.a+'° FROM VERTICAL','#a9c6d8','end',14);
+if(v.a>0)a+=line(x,y,x,Math.min(720,y+180),'#93bacc','5 5')+'<path d="M'+x+' '+(y+102)+' A102 102 0 0 0 '+(x+102*dx)+' '+(y+102*c)+'" stroke="#b0c8db" fill="none"/>';
+a+='<g transform="translate('+x+' '+y+') rotate('+(-v.a)+')">'+rect(-31,0,62,t,'#819aaf')+rect(-27,0,54,t,'#213a50')+rect(-27,pool,54,t-pool,'url(#mix)')+line(-31,0,31,0,'#d8edf9','',3);
+if(v.s>0)a+=rect(-sw-13,t,2*sw+26,end-t+12,'url(#rock)')+rect(-sw,t,2*sw,end-t,'#22394c')+rect(-sw,Math.max(t,pool),2*sw,end-Math.max(t,pool),'url(#mix)')+line(-sw,end,sw,end,'#b9d9df','',2);
+a+=line(-30,t,30,t,'#d9edf7','4 3')+line(-39,z(v.cut),39,z(v.cut),'#fff','5 3',2)+line(-27,pool,27,pool,'#6cede0','',3);
+let b=Math.min(16,v.s?sw*.7:16),start=Math.max(hi,-48);
+for(let i=start;i<=lo;i+=Math.max(15,(lo-start)/48))a+=line(-b,i,b,i,'#ef9b58','',1.7);
+for(let m of [-b,b])a+=line(m,start,m,lo,'#ffae60','',4);
+a+=line(0,-13,0,end+12,'#e2f6ff','9 5 2 5')+txt(-47,t/2,f(len)+' m  STEEL','#d5e7f3','middle',15).replace('<text ','<text transform="rotate(-90 -47 '+t/2+')" ' )+'</g>';
+function call(left,arr){arr.sort((a,b)=>b[1]-a[1]);let prev=36;
+arr.forEach(([name,el,color='#e2eef8'],i)=>{let at=Math.max(-48,z(el)),px=x+dx*at,py=y+c*at,ty=Math.min(733-(arr.length-1-i)*60,Math.max(prev+60,py)),edge=left?18:482,mid=left?110:390,align=left?'start':'end';prev=ty;
+a+='<path d="M'+px+' '+py+' L'+mid+' '+ty+' H'+edge+'" fill="none" stroke="'+color+'" opacity=".73"/><circle cx="'+px+'" cy="'+py+'" r="3" fill="'+color+'"/>'+txt(edge,ty-8,name,color,align,15)+txt(edge,ty+21,f(el),color,align,17)})}
+call(true,[['Pile top',top],['Cut-off',v.cut],['Pile bottom',toe],['Socket bottom',base]].reverse());
+call(false,[['Rebar top',v.rt,'#ffb46b'],['Pour top',v.p,'#65ebd9'],['Rebar end',rb,'#ffb46b']].reverse());
+$('plot').innerHTML=a+'</svg>'}
+$('exporter').onclick=()=>{if(!data)return;let id=$('code').value.replace(/[^a-zA-Z0-9_ .-]/g,'').trim()||'Pile';let csv=['Pile ID,Parameter,Value,Unit',...Object.entries(fields).map(([k,[n,u]])=>['ID '+id,n,data.v[k],u].join(',')),...Object.entries(data.r).map(([k,x])=>['ID '+id,({rb:'Rebar bottom EL',base:'Rock socket bottom EL',margin:'Stock surplus',vc:'Casing volume',vs:'Socket volume',vol:'Gross volume',total:'Volume with allowance',c:'Cosine',pour:'Pour length',rebar:'Rebar length',trim:'Cut-off removal',offset:'Toe offset',caseLen:'Filled casing length',socket:'Filled socket length'})[k]||k,+x.toFixed(8),['vc','vs','vol','total'].includes(k)?'m3':k==='c'?'':'m'].join(','))].join('\r\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download=id+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+update()
+</script></html>
